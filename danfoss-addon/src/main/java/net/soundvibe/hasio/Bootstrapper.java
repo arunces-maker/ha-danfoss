@@ -94,9 +94,9 @@ public class Bootstrapper {
                         .contentType("application/json");
             } catch (Throwable e) {
                 ctx.status(500)
-                        .result(STR."""
-                        "status": "error", "error": "\{ e.getMessage() }"
-                        """)
+                        .result("""
+                        "status": "error", "error": "%s"
+                        """.formatted(e.getMessage()))
                         .contentType("application/json");
             }
         });
@@ -191,7 +191,7 @@ public class Bootstrapper {
     private ScheduledFuture<?> scheduleMQTTUpdates(Options options) {
         String clientID = UUID.randomUUID().toString();
         try {
-            var mqttClient = new MqttClient(STR."tcp://\{options.mqttHost()}:\{options.mqttPort()}", clientID);
+            var mqttClient = new MqttClient("tcp://" + options.mqttHost() + ":" + options.mqttPort(), clientID);
             var mqttConnOptions = new MqttConnectOptions();
             mqttConnOptions.setAutomaticReconnect(true);
             mqttConnOptions.setCleanSession(true);
@@ -214,8 +214,8 @@ public class Bootstrapper {
                     var iconMaster = masterHandler.iconMaster();
                     for (var room : masterHandler.listRooms()) {
                         // first publish climate device
-                        var thermostatID = STR."danfoss_icon_thermostat_room_\{room.number()}";
-                        var entityTopic = STR."homeassistant/climate/\{thermostatID}/config";
+                        var thermostatID = "danfoss_icon_thermostat_room_" + room.number();
+                        var entityTopic = "homeassistant/climate/" + thermostatID + "/config";
                         var climateEntity = room.toMQTTClimateEntity(thermostatID, STATE_TOPIC_FMT, SET_TOPIC_FMT, iconMaster);
                         mqttClient.publish(entityTopic, Json.toJsonBytes(climateEntity), 0, false);
 
@@ -251,7 +251,7 @@ public class Bootstrapper {
                 return listener;
             }
 
-            IMqttMessageListener newListener = (_, message) -> {
+            IMqttMessageListener newListener = (topic, message) -> {
                 try {
                     var setState = Json.fromString(message.toString(), MQTTSetState.class);
                     // get room preset

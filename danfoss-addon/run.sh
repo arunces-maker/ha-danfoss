@@ -23,14 +23,14 @@ if [[ -f "$OLD_CONFIG" && ! -f "$CONFIG_1A" ]]; then
 fi
 
 echo "Starting house 1A on port 9199..."
-java --enable-preview \
+java \
     -DDANFOSS_CONFIG_FILE="$CONFIG_1A" \
     -DDANFOSS_PORT=9199 \
     -jar /app.jar &
 PID_1A=$!
 
 echo "Starting house 2A on port 9200..."
-java --enable-preview \
+java \
     -DDANFOSS_CONFIG_FILE="$CONFIG_2A" \
     -DDANFOSS_PORT=9200 \
     -jar /app.jar &

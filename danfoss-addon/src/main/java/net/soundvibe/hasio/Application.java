@@ -65,18 +65,19 @@ public class Application {
                     // persist
                     var appConfig = new AppConfig(bindingConfig.privateKey(), bindingConfig.userName(), response.housePeerId);
                     var appConfigJson = Json.toJsonString(appConfig);
-                    ctx.html(STR."""
-      <h1>Discovered Icon house <b>\{response.houseName}</b> successfully</h1>
-      <p>Write the following config to <i>\{DANFOSS_CONFIG_FILE}</i> if addon won't start properly</p>
-      <h3>\{DANFOSS_CONFIG_FILE.getFileName()}</h3>
+                    ctx.html("""
+      <h1>Discovered Icon house <b>%s</b> successfully</h1>
+      <p>Write the following config to <i>%s</i> if addon won't start properly</p>
+      <h3>%s</h3>
       <p style="background:#9FE2BF">
       {</br>
-      &nbsp;&nbsp;"privateKey": \{ Arrays.toString(appConfig.privateKey()) },</br>
-      &nbsp;&nbsp;"userName": "\{ appConfig.userName() }",</br>
-      &nbsp;&nbsp;"peerId": "\{ appConfig.peerId() }"</br>
+      &nbsp;&nbsp;"privateKey": %s,</br>
+      &nbsp;&nbsp;"userName": "%s",</br>
+      &nbsp;&nbsp;"peerId": "%s"</br>
       }</br>
       </p>
-      """);
+      """.formatted(response.houseName, DANFOSS_CONFIG_FILE, DANFOSS_CONFIG_FILE.getFileName(),
+                            Arrays.toString(appConfig.privateKey()), appConfig.userName(), appConfig.peerId()));
                     logger.info("discovered Icon house {} successfully",
                             response.houseName);
                     Files.createDirectories(DANFOSS_CONFIG_DIR);
@@ -88,7 +89,7 @@ public class Application {
                 }
             } catch (Throwable e) {
                 logger.error("failed to discover a new house", e);
-                ctx.html(STR."House was not discovered because of an error: \{e.getMessage()}").status(500);
+                ctx.html("House was not discovered because of an error: " + e.getMessage()).status(500);
             }
         });
 

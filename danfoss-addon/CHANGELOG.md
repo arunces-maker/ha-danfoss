@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.6]
+
+- No behaviour change. The source no longer uses Java preview features (`STR.` string templates and the unnamed variable `_` are replaced by `+` / `formatted()` and a named lambda parameter), so it builds without `--enable-preview` and editors stop reporting errors. `run.sh` no longer passes `--enable-preview`.
+
 ## [0.5.5]
 
 - New `/command` actions `houseWeekAway` and `houseWeekHome` (POST `{"command":"houseWeekAway","roomNumber":0,"value":0}`): write the weekly schedule of every room of that controller as Away (`0c`+12x`aa`) or Home (`0c`+12x`00`) on all 7 days and set room control to schedule (4107=20), exactly what the Danfoss app sends after a schedule edit; the controller then switches the rooms by itself within about a minute. Each controller (ports 9199 and 9200) must be called separately.
