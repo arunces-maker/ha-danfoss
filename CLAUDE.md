@@ -20,7 +20,7 @@ A fork of [soundvibe/ha-danfoss](https://github.com/soundvibe/ha-danfoss) (based
 - `danfoss-addon/config.yaml`: add-on manifest; `version` here is the release version
 - `danfoss-addon/run.sh`: starts two Java instances (`-DDANFOSS_CONFIG_FILE`, `-DDANFOSS_PORT`), migrates the old config, stops both if either exits
 - `danfoss-addon/Dockerfile`: installs OpenJDK 21 and downloads `ha-danfoss-addon.jar` from **this fork's** GitHub release `v<version>` (falls back to latest). The JAR is not built inside Docker.
-- `danfoss-addon/src/main/java/net/soundvibe/hasio/`: Java 21 code (`--enable-preview`, string templates)
+- `danfoss-addon/src/main/java/net/soundvibe/hasio/`: Java 21 code (no preview features since 0.5.6, builds without `--enable-preview`)
   - `Application.java`: web UI/pairing page, REST, config file path and port from system properties
   - `Bootstrapper.java`: HA sensor updates, sensor name building (`unknown_house` fallback), MQTT
   - `danfoss/protocol/`: Danfoss SDG/DeviSmart protocol (from upstream, rarely touched)
